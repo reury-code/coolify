@@ -112,17 +112,17 @@ RUN --mount=type=cache,target=/data/.bun/install/cache \
     bun pm -g untrusted && \
     bun install -g @openai/codex @google/gemini-cli opencode-ai @steipete/summarize @hyperbrowser/agent clawhub
 
-# Install OpenClaw with npm cache mount
-RUN --mount=type=cache,target=/data/.npm \
-    if [ "$OPENCLAW_BETA" = "true" ]; then \
-    npm install -g openclaw@beta; \
-    else \
-    npm install -g openclaw; \
-    fi && \
+# Install OpenClaw from custom repository
+RUN git clone https://github.com/reury-code/testees.git /tmp/openclaw && \
+    cd /tmp/openclaw && \
+    npm install && \
+    npm install -g . && \
     if command -v openclaw >/dev/null 2>&1; then \
     echo "✅ openclaw binary found"; \
+    rm -rf /tmp/openclaw; \
     else \
     echo "❌ OpenClaw install failed (binary 'openclaw' not found)"; \
+    rm -rf /tmp/openclaw; \
     exit 1; \
     fi
 
