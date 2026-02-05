@@ -112,11 +112,13 @@ RUN --mount=type=cache,target=/data/.bun/install/cache \
     bun pm -g untrusted && \
     bun install -g @openai/codex @google/gemini-cli opencode-ai @steipete/summarize @hyperbrowser/agent clawhub
 
-# Install OpenClaw from custom repository
-RUN git clone https://github.com/reury-code/testees.git /tmp/openclaw && \
+# Install OpenClaw from custom repository (pnpm monorepo)
+RUN npm install -g pnpm && \
+    git clone https://github.com/reury-code/testees.git /tmp/openclaw && \
     cd /tmp/openclaw && \
-    npm install && \
-    npm install -g . && \
+    pnpm install && \
+    pnpm build && \
+    pnpm install -g . && \
     if command -v openclaw >/dev/null 2>&1; then \
     echo "✅ openclaw binary found"; \
     rm -rf /tmp/openclaw; \
